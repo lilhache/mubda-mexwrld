@@ -76,7 +76,7 @@ function Customise() {
                   placement === "back" && garment.id !== "cap" ? "opacity-60" : "",
                 )}
               >
-                {graphic !== "NONE" && <span className="font-display text-2xl md:text-4xl">{graphic}</span>}
+                {graphic !== "NONE" && <span className="font-gothic text-2xl md:text-4xl">{graphic}</span>}
                 {text && <span className="text-[10px] uppercase tracking-[0.3em]">{text}</span>}
               </div>
             </div>

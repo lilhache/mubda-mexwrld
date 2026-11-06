@@ -74,7 +74,7 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
               style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
             >
               <span className="label-tech w-8">0{i + 1}</span>
-              <span className="font-display text-4xl transition-transform duration-500 group-hover:translate-x-2 md:text-6xl">
+              <span className="nav-display text-2xl group-hover:translate-x-2 group-hover:tracking-[0.08em] group-hover:[text-shadow:0_0_18px_var(--chrome-glow)] group-focus-visible:tracking-[0.08em] sm:text-4xl md:text-5xl">
                 {t(l.k)}
               </span>
             </Link>
