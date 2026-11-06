@@ -28,7 +28,19 @@ export const sendRequest = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => requestSchema.parse(input))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const row =
+    type Row = {
+      kind: string;
+      name: string;
+      email: string;
+      message?: string | null;
+      notes?: string | null;
+      garment?: string | null;
+      color?: string | null;
+      graphic?: string | null;
+      custom_text?: string | null;
+      placement?: string | null;
+    };
+    const row: Row =
       data.kind === "contact"
         ? { kind: data.kind, name: data.name, email: data.email, message: data.message }
         : {
