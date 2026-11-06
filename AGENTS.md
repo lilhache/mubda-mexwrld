@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site copy lives in `src/lib/i18n.tsx` (nl/en dictionary); add new strings there for both languages — the site is bilingual.
+- Logo renders through `src/components/site/Logo.tsx` (white PNG + CSS mask glint); use it everywhere instead of text logos so animations stay consistent.
+- Contact and custom-design forms go through the `sendRequest` server function into the `form_requests` table (service role only, no public policies) — keeps submissions private.

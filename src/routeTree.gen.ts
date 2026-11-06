@@ -12,8 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LegalRouteImport } from './routes/legal'
+import { Route as PersonaliserenRouteImport } from './routes/personaliseren'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as ToekomstRouteImport } from './routes/toekomst'
+import { Route as WinkelwagenRouteImport } from './routes/winkelwagen'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,6 +32,11 @@ const LegalRoute = LegalRouteImport.update({
   path: '/legal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PersonaliserenRoute = PersonaliserenRouteImport.update({
+  id: '/personaliseren',
+  path: '/personaliseren',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
@@ -40,43 +47,78 @@ const ToekomstRoute = ToekomstRouteImport.update({
   path: '/toekomst',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WinkelwagenRoute = WinkelwagenRouteImport.update({
+  id: '/winkelwagen',
+  path: '/winkelwagen',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/legal': typeof LegalRoute
+  '/personaliseren': typeof PersonaliserenRoute
   '/shop': typeof ShopRoute
   '/toekomst': typeof ToekomstRoute
+  '/winkelwagen': typeof WinkelwagenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/legal': typeof LegalRoute
+  '/personaliseren': typeof PersonaliserenRoute
   '/shop': typeof ShopRoute
   '/toekomst': typeof ToekomstRoute
+  '/winkelwagen': typeof WinkelwagenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/legal': typeof LegalRoute
+  '/personaliseren': typeof PersonaliserenRoute
   '/shop': typeof ShopRoute
   '/toekomst': typeof ToekomstRoute
+  '/winkelwagen': typeof WinkelwagenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact' | '/legal' | '/shop' | '/toekomst'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/legal'
+    | '/personaliseren'
+    | '/shop'
+    | '/toekomst'
+    | '/winkelwagen'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/legal' | '/shop' | '/toekomst'
-  id: '__root__' | '/' | '/contact' | '/legal' | '/shop' | '/toekomst'
+  to:
+    | '/'
+    | '/contact'
+    | '/legal'
+    | '/personaliseren'
+    | '/shop'
+    | '/toekomst'
+    | '/winkelwagen'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/legal'
+    | '/personaliseren'
+    | '/shop'
+    | '/toekomst'
+    | '/winkelwagen'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactRoute: typeof ContactRoute
   LegalRoute: typeof LegalRoute
+  PersonaliserenRoute: typeof PersonaliserenRoute
   ShopRoute: typeof ShopRoute
   ToekomstRoute: typeof ToekomstRoute
+  WinkelwagenRoute: typeof WinkelwagenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -102,6 +144,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/personaliseren': {
+      id: '/personaliseren'
+      path: '/personaliseren'
+      fullPath: '/personaliseren'
+      preLoaderRoute: typeof PersonaliserenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop': {
       id: '/shop'
       path: '/shop'
@@ -116,6 +165,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToekomstRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/winkelwagen': {
+      id: '/winkelwagen'
+      path: '/winkelwagen'
+      fullPath: '/winkelwagen'
+      preLoaderRoute: typeof WinkelwagenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -123,8 +179,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactRoute: ContactRoute,
   LegalRoute: LegalRoute,
+  PersonaliserenRoute: PersonaliserenRoute,
   ShopRoute: ShopRoute,
   ToekomstRoute: ToekomstRoute,
+  WinkelwagenRoute: WinkelwagenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

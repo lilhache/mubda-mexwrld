@@ -25,7 +25,7 @@ export function Logo({ variant = "compact", className, glintDelay }: Props) {
         src={src}
         alt="MEXWRLD"
         draggable={false}
-        width={variant === "full" ? 1500 : 1500}
+        width={1500}
         height={variant === "full" ? 880 : 300}
       />
     </span>
