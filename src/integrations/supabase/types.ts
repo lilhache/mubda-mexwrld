@@ -14,7 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      form_requests: {
+        Row: {
+          color: string | null
+          created_at: string
+          custom_text: string | null
+          email: string
+          garment: string | null
+          graphic: string | null
+          id: string
+          kind: string
+          message: string | null
+          name: string
+          notes: string | null
+          placement: string | null
+        }
+        Insert: {
+          color?: string | null
+          created_at?: string
+          custom_text?: string | null
+          email: string
+          garment?: string | null
+          graphic?: string | null
+          id?: string
+          kind: string
+          message?: string | null
+          name: string
+          notes?: string | null
+          placement?: string | null
+        }
+        Update: {
+          color?: string | null
+          created_at?: string
+          custom_text?: string | null
+          email?: string
+          garment?: string | null
+          graphic?: string | null
+          id?: string
+          kind?: string
+          message?: string | null
+          name?: string
+          notes?: string | null
+          placement?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
