@@ -69,7 +69,7 @@ function Future() {
                 <p className="label-tech">
                   {p.code} — {p.date}
                 </p>
-                <h2 className="mt-3 text-4xl md:text-6xl">{p.name}</h2>
+                <h2 className="title-section mt-3 text-3xl md:text-5xl">{p.name}</h2>
                 <p className="mt-4 max-w-md text-muted-foreground">{lang === "nl" ? p.nl : p.en}</p>
               </div>
             </article>

@@ -43,7 +43,7 @@ function Shop() {
             onClick={() => setFilter(f.id)}
             aria-pressed={filter === f.id}
             className={cn(
-              "border px-4 py-2 text-xs uppercase tracking-[0.18em] transition-colors",
+              "nav-link border px-4 py-2 text-xs transition-colors",
               filter === f.id
                 ? "enamel border-ring/40 text-foreground"
                 : "border-border text-muted-foreground hover:text-foreground",

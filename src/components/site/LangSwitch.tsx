@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function LangSwitch() {
   const { lang, setLang } = useLang();
   return (
-    <div className="flex items-center gap-1 text-xs tracking-[0.2em]" role="group" aria-label="Language">
+    <div className="nav-link flex items-center gap-1 text-xs" role="group" aria-label="Language">
       {(["nl", "en"] as Lang[]).map((l) => (
         <button
           key={l}

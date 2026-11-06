@@ -77,7 +77,7 @@ export function Layout({
       <main className="mx-auto max-w-6xl px-5 pb-24 pt-28 md:pt-40">
         <Reveal>
           <p className="label-tech mb-4">{index} / MEXWRLD</p>
-          <h1 className="text-5xl leading-none md:text-8xl">{title}</h1>
+          <h1 className="title-hero">{title}</h1>
           {intro && <p className="mt-6 max-w-xl text-muted-foreground">{intro}</p>}
         </Reveal>
         <div className="mt-14 md:mt-20">{children}</div>

@@ -62,7 +62,7 @@ function Legal() {
       <div className="pro max-w-2xl space-y-10">
         {content[lang].map(([h, p]) => (
           <Reveal key={h}>
-            <h2 className="font-pro text-xl font-semibold">{h}</h2>
+            <h2 className="title-section text-xl">{h}</h2>
             <p className="mt-2 text-foreground/80">{p}</p>
           </Reveal>
         ))}
