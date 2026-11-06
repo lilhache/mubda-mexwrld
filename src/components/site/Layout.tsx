@@ -28,9 +28,11 @@ function Header() {
           <Link
             to="/"
             aria-label="MEXWRLD — home"
-            className="animate-logo-drop block transition-[opacity,transform] duration-500 hover:scale-[1.03] hover:opacity-90"
+            className="block transition-[opacity,transform] duration-500 hover:scale-[1.03] hover:opacity-90"
           >
-            <Logo className="h-10 md:h-14" glintDelay="0.9s" />
+            <span className="animate-logo-drop block">
+              <Logo className="h-10 md:h-14" glintDelay="0.9s" />
+            </span>
           </Link>
 
           <div className="flex items-center gap-1 justify-self-end">
