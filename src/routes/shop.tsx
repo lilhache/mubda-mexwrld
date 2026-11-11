@@ -6,6 +6,7 @@ import { products, formatPrice, type Product } from "@/lib/products";
 import { cn } from "@/lib/utils";
 import { Layout } from "@/components/site/Layout";
 import { Reveal } from "@/components/site/Reveal";
+import { ProductGallery } from "@/components/site/ProductGallery";
 
 export const Route = createFileRoute("/shop")({
   head: () => ({
@@ -72,16 +73,7 @@ function ProductCard({ p }: { p: Product }) {
 
   return (
     <article className="group">
-      <div className="overflow-hidden bg-surface">
-        <img
-          src={p.image}
-          alt={p.name}
-          loading="lazy"
-          width={896}
-          height={1152}
-          className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] ease-[var(--ease-out)] group-hover:scale-[1.03]"
-        />
-      </div>
+      <ProductGallery images={p.images} name={p.name} />
       <div className="mt-4 flex items-baseline justify-between gap-4">
         <h2 className="font-sans text-base font-medium">{p.name}</h2>
         <span className="text-sm">{formatPrice(p.price, lang)}</span>
@@ -103,7 +95,7 @@ function ProductCard({ p }: { p: Product }) {
         </select>
         <button
           onClick={() => {
-            add({ productId: p.id, name: p.name, price: p.price, size, image: p.image });
+            add({ productId: p.id, name: p.name, price: p.price, size, image: p.images[0] ?? "" });
             setAdded(true);
             setTimeout(() => setAdded(false), 1500);
           }}
