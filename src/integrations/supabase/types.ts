@@ -29,6 +29,7 @@ export type Database = {
           notes: string | null
           placement: string | null
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           created_at?: string
