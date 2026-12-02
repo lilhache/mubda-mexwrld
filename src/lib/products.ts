@@ -1,14 +1,10 @@
-import hoodie from "@/assets/hoodie.jpg.asset.json";
-import cargo from "@/assets/cargo.jpg.asset.json";
-import tee from "@/assets/tee.jpg.asset.json";
-import accessories from "@/assets/accessories.jpg.asset.json";
 import type { Lang } from "./i18n";
 
 export const images = {
-  hoodie: hoodie.url,
-  cargo: cargo.url,
-  tee: tee.url,
-  accessories: accessories.url,
+  hoodie: "/images/hoodie.jpg",
+  cargo: "/images/cargo.jpg",
+  tee: "/images/tee.jpg",
+  accessories: "/images/accessories.jpg",
 };
 
 export type Product = {

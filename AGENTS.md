@@ -33,3 +33,6 @@ use the editor.
 - Site copy lives in `src/lib/i18n.tsx` (nl/en dictionary); add new strings there for both languages — the site is bilingual.
 - Logo renders through `src/components/site/Logo.tsx` (white PNG + CSS mask glint); use it everywhere instead of text logos so animations stay consistent.
 - Contact and custom-design forms go through the `sendRequest` server function into the `form_requests` table (service role only, no public policies) — keeps submissions private.
+
+- Site images live in `public/images` and are referenced as `/images/...`, not Lovable CDN pointers — the site is also deployed on Netlify, where `/__l5e/` URLs do not resolve.
+- `netlify.toml` sets `NITRO_PRESET=netlify`; keep it, the default build targets Cloudflare.

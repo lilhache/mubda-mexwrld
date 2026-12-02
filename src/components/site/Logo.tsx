@@ -1,6 +1,4 @@
 import type { CSSProperties } from "react";
-import fullLogo from "@/assets/mexwrld-logo-white.png.asset.json";
-import compactLogo from "@/assets/mexwrld-logo-compact.png.asset.json";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -13,7 +11,7 @@ type Props = {
 
 /** White chrome MEXWRLD logo with a light sweep and soft glow. */
 export function Logo({ variant = "compact", className, glintDelay }: Props) {
-  const src = variant === "full" ? fullLogo.url : compactLogo.url;
+  const src = variant === "full" ? "/images/mexwrld-logo-white.png" : "/images/mexwrld-logo-compact.png";
   const style = {
     "--logo-mask": `url("${src}")`,
     ...(glintDelay ? { "--glint-delay": glintDelay } : {}),
